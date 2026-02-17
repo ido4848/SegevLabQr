@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting...</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #333;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .error {
+            color: #d9534f;
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="loading">
+            <div class="loader"></div>
+            <p>Loading artwork...</p>
+        </div>
+        <div id="error-msg" class="error">
+            <h2>Piece Not Found</h2>
+            <p>The code you scanned doesn't seem to exist.</p>
+            <p><a href="/SegevLabQr">Return to Main Exhibition</a></p>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION START ---
+        // Edit this list to map IDs to URLs
+        const destinations = {
+            "1": "https://www.google.com/search?q=art+piece+1", // Example
+            "2": "https://en.wikipedia.org/wiki/Mona_Lisa",
+            "3": "https://www.instagram.com",
+            "about": "https://ido4848.github.io/SegevLabQr/index.html" 
+        };
+        // --- CONFIGURATION END ---
+
+        function handleRedirect() {
+            // 1. Get the current path (e.g., "/SegevLabQr/1")
+            const path = window.location.pathname;
+
+            // 2. Clean up trailing slashes
+            const cleanPath = path.replace(/\/$/, "");
+
+            // 3. Extract the ID (the last part of the URL)
+            // Splitting "/SegevLabQr/1" gives ["", "SegevLabQr", "1"]
+            const segments = cleanPath.split('/');
+            const id = segments.pop(); 
+
+            // 4. Check if we have a destination for this ID
+            if (destinations.hasOwnProperty(id)) {
+                // 5. Redirect immediately
+                // replace() is better than href= because it doesn't save the redirect page in history
+                window.location.replace(destinations[id]);
+            } else {
+                // 6. Show error if not found
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('error-msg').style.display = 'block';
+                console.log("ID not found:", id);
+            }
+        }
+
+        // Run immediately
+        handleRedirect();
+    </script>
+</body>
+</html>
